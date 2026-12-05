@@ -34,9 +34,11 @@ jobs:
           distribution: temurin
           cache: maven
 
-      - name: Install weaver-girl-api and testkit from core main
+      # testkit depends on core (compile scope) and core depends on weave, so -am brings them in;
+      # listing them explicitly keeps the build honest if the dependency graph changes.
+      - name: Install the contract modules from core main
         working-directory: .core
-        run: ./mvnw -B --no-transfer-progress -pl weaver-girl-api,weaver-girl-testkit -am install -Dmaven.test.skip=true -Djacoco.skip=true -Dcheckstyle.skip=true -Dspotbugs.skip=true
+        run: ./mvnw -B --no-transfer-progress -pl weaver-girl-api,weaver-girl-weave,weaver-girl-core,weaver-girl-testkit -am install -Dmaven.test.skip=true -Djacoco.skip=true -Dcheckstyle.skip=true -Dspotbugs.skip=true
 
       - name: Set up JDK ${{ matrix.java }} (plugin build)
         uses: actions/setup-java@v6
@@ -46,3 +48,35 @@ jobs:
 
       - name: Build and test
         run: mvn -B --no-transfer-progress verify
+
+      # The API reference is generated from the jar. If it is stale after an API bump the docs lie,
+      # so one matrix leg reruns it and fails on a diff. The generator shells out to `javap`, which
+      # exists in every JDK, so any leg works; JDK 17 is the one the core builds with.
+      - name: Check the generated API reference is up to date
+        if: matrix.java == '17'
+        run: |
+          # The API and annotation jars sit in the local repository the install step wrote to, so
+          # the generator finds both and the checked-in page matches what a plugin compiles against.
+          python3 tools/generate_api_reference.py
+          git diff --exit-code -- docs/08-api-reference.md
+
+      # The end-to-end run is the only test that proves jar layout and class-loader isolation.
+      # Build the shaded agent (and its capability jars) from the core checkout on the JDK 17 leg,
+      # then run the application under it.
+      - name: Build the agent from the core checkout
+        if: matrix.java == '17'
+        working-directory: .core
+        run: ./mvnw -B --no-transfer-progress -pl weaver-girl-agent -am package -DskipTests -Djacoco.skip=true -Dcheckstyle.skip=true -Dspotbugs.skip=true
+
+      - name: End-to-end run under the real agent
+        if: matrix.java == '17'
+        run: |
+          # The main jar is the one with Premain-Class; drop the attach-cli, sources and javadoc jars.
+          AGENT_JAR=$(find .core/weaver-girl-agent/target -maxdepth 1 -name 'weaver-girl-agent-*.jar' \
+              ! -name '*sources*' ! -name '*javadoc*' ! -name '*attach-cli*' | head -1)
+          if [ -z "$AGENT_JAR" ]; then
+            echo "agent jar not found; the core build did not produce it" >&2
+            exit 1
+          fi
+          export AGENT_JAR
+          ./tools/verify.sh

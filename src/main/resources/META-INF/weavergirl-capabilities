@@ -1,0 +1,16 @@
+# One plugin name() per line, read by the agent before any class of the jar loads.
+# enabledPlugins is an allowlist when set; otherwise disabledPlugins excludes. A line per plugin
+# keeps this in step with the service file above: adding a plugin means adding one line here too,
+# and a jar is never silently skipped because the filename did not look like a plugin jar.
+demo
+demo-joinpoint
+demo-introduction
+demo-service
+demo-clock-consumer
+demo-raw
+demo-taint
+demo-trace
+demo-metrics
+demo-events
+demo-context
+demo-governance

@@ -1,1 +1,16 @@
+# ServiceLoader registration: every plugin class the agent should discover in this jar.
+# One fully-qualified class name per line. A jar may carry several plugins; each is loaded
+# separately and its name() is what configuration, depends()/requires() and
+# enabledPlugins/disabledPlugins match.
 com.example.weaverplugin.DemoPlugin
+com.example.weaverplugin.DemoJoinPointPlugin
+com.example.weaverplugin.DemoIntroductionPlugin
+com.example.weaverplugin.DemoServicePlugin
+com.example.weaverplugin.DemoClockConsumerPlugin
+com.example.weaverplugin.DemoRawDefinitionPlugin
+com.example.weaverplugin.DemoTaintPlugin
+com.example.weaverplugin.observability.DemoTracePlugin
+com.example.weaverplugin.observability.DemoMetricsPlugin
+com.example.weaverplugin.observability.DemoEventPlugin
+com.example.weaverplugin.DemoContextPlugin
+com.example.weaverplugin.DemoGovernancePlugin

@@ -33,11 +33,35 @@
             <scope>provided</scope>
         </dependency>
 
+        <!-- The mandatory annotations (@WeaveClass, @Before, @After, ...). A product that registers
+             definitions programmatically does not need them; DemoAnnotatedAspect shows the
+             declarative alternative, activated by the runtime annotation-scan capability. -->
+        <dependency>
+            <groupId>io.github.cc11001100</groupId>
+            <artifactId>weaver-girl-annotation</artifactId>
+            <version>${weaver-girl.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
         <!-- In-process harness: attaches the instrumentation agent in the test JVM and weaves
-             only the classes the test names. Test scope; never shipped. -->
+             only the classes the test names. Test scope; never shipped.
+             The harness depends on weaver-girl-core and byte-buddy-agent at test scope itself,
+             which is what the taint-propagation test uses to install the runtime JDK hooks. -->
         <dependency>
             <groupId>io.github.cc11001100</groupId>
             <artifactId>weaver-girl-testkit</artifactId>
+            <version>${weaver-girl.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- TEST ONLY, and only to mirror the agent: TaintPropagationTest installs the same JDK
+             taint hooks the agent's runtime taint capability installs (taint=true), because the
+             testkit loads plugins but not the agent's own runtime capabilities. A plugin NEVER
+             depends on core in main scope. PluginJarContractTest fails the build if a main-scope
+             class references it, so copying this dependency without changing the scope is caught. -->
+        <dependency>
+            <groupId>io.github.cc11001100</groupId>
+            <artifactId>weaver-girl-core</artifactId>
             <version>${weaver-girl.version}</version>
             <scope>test</scope>
         </dependency>

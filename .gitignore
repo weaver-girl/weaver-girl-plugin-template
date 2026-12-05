@@ -4,3 +4,7 @@ target/
 *.iml
 .vscode/
 .DS_Store
+
+# Python cache from tools/
+__pycache__/
+*.pyc

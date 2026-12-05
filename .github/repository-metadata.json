@@ -1,0 +1,20 @@
+{
+  "description": "Java agent plugin template for Weaver-Girl: bytecode instrumentation, APM and IAST hooks with a testkit and end-to-end verification. Complete examples for every extension point.",
+  "homepage": "https://github.com/weaver-girl/weaver-girl",
+  "topics": [
+    "java",
+    "java-agent",
+    "bytecode",
+    "instrumentation",
+    "bytebuddy",
+    "apm",
+    "iast",
+    "observability",
+    "tracing",
+    "metrics",
+    "opentelemetry",
+    "plugin-framework",
+    "weaver-girl"
+  ],
+  "isTemplate": true
+}
