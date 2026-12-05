@@ -12,7 +12,7 @@ GitHub does not read that file by itself; the commands below push it.
 | Field | Value | Why |
 | --- | --- | --- |
 | Description | "Java agent plugin template for Weaver-Girl: bytecode instrumentation, APM and IAST hooks with a testkit and end-to-end verification. Complete examples for every extension point." | One line, English (the GitHub description is not localized), names the product, the domain, and the thing that makes it credible (`testkit` + end-to-end). |
-| Homepage | `https://github.com/weaver-girl/weaver-girl` | Points a visitor at the base, not back at the template. |
+| Homepage | `https://weaver-girl.github.io/weaver-girl-plugin-template/` | The template's own sub-site (deployed from `website/`). It links on to the base site, so a visitor lands on the plugin guide first and can step up to the product from there. |
 | Topics | `java`, `java-agent`, `bytecode`, `instrumentation`, `bytebuddy`, `apm`, `iast`, `observability`, `tracing`, `metrics`, `opentelemetry`, `plugin-framework`, `weaver-girl` | Discovery. Every entry is an existing GitHub topic except the product name, which is added so the org's repos cluster. |
 | Template | `true` | The "Use this template" button is a separate setting from README copy; keep it on. |
 
@@ -30,7 +30,7 @@ into prose.
 # description and homepage
 gh repo edit weaver-girl/weaver-girl-plugin-template \
   --description "Java agent plugin template for Weaver-Girl: bytecode instrumentation, APM and IAST hooks with a testkit and end-to-end verification. Complete examples for every extension point." \
-  --homepage "https://github.com/weaver-girl/weaver-girl"
+  --homepage "https://weaver-girl.github.io/weaver-girl-plugin-template/"
 
 # topics (one --add-topic per value; --remove-topic to drop one)
 for topic in java java-agent bytecode instrumentation bytebuddy apm iast \
