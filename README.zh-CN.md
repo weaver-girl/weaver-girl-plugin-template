@@ -37,7 +37,11 @@ src/main/resources/META-INF/       让一个 jar 成为插件的三个文件
 src/test/java/                     39 个测试，覆盖进程内与端到端（TaintPropagationTest 额外装载运行时 taint 钩子）
 docs/                              参考手册——从 docs/00-overview.md 开始
 tools/generate_api_reference.py    从 weaver-girl-api 重新生成 docs/08-api-reference.md
+website/                           插件开发子站（TypeScript + React + Ant Design）
 ```
+
+同一份手册的阅读版在 **<https://weaver-girl.github.io/weaver-girl-plugin-template/>** ——
+模板自己的子站，与 [Weaver-Girl 主站](https://weaver-girl.github.io/)互相链接。
 
 ## 构建与运行
 

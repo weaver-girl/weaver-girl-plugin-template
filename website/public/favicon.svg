@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Weaver-Girl plugin template">
+  <title>Weaver-Girl plugin template</title>
+  <!-- Same diamond as the main site, in clay; hollowed so the loom shows through. -->
+  <rect width="32" height="32" rx="7.5" fill="#d97757"/>
+  <path d="M16 5.4 26.6 16 16 26.6 5.4 16Z" fill="#faf9f5"/>
+  <path d="M16 12 20 16l-4 4-4-4Z" fill="#d97757"/>
+</svg>

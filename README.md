@@ -40,7 +40,12 @@ src/test/java/                     39 tests, in-process and end-to-end (TaintPro
                                    installs the runtime taint hooks too)
 docs/                              the reference manual — start at docs/00-overview.md
 tools/generate_api_reference.py    regenerates docs/08-api-reference.md from weaver-girl-api
+website/                           the plugin-development sub-site (TypeScript + React + Ant Design)
 ```
+
+The same manual, presented for a reader, is at
+**<https://weaver-girl.github.io/weaver-girl-plugin-template/>** — the template's own sub-site,
+linked to the [main Weaver-Girl site](https://weaver-girl.github.io/).
 
 ## Build and run
 

@@ -8,3 +8,7 @@ target/
 # Python cache from tools/
 __pycache__/
 *.pyc
+
+# The plugin site under website/ (its own lockfile, build and local URL are tracked there)
+website/node_modules/
+website/dist/

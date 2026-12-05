@@ -10,6 +10,8 @@ by people, so the rules below are the short version of the full manual in `docs/
   changes what the agent loads.
 - `src/test` proves each example through the real agent lifecycle (`weaver-girl-testkit`).
 - `docs/` is the manual; `docs/08-api-reference.md` is generated, never hand-edited.
+- `website/` is the plugin-development sub-site (TypeScript + React + Ant Design). It quotes
+  `docs/`; it is not a second source of truth and adds nothing to the plugin jar.
 - `demo/` classes are the *application* being instrumented. Plugins must reference them by **name
   string**, never by an import, so the plugin never links against application classes.
 
@@ -89,6 +91,16 @@ python3 tools/generate_api_reference.py && git diff --exit-code docs/08-api-refe
 The second command fails if the generated reference is stale after an API version bump. An end-to-end
 run under the real agent is described in `docs/04-testing.md`; keep at least one per release.
 
+If you changed `website/`, also run:
+
+```bash
+cd website && npm ci && npm run lint && npm run build
+```
+
+The site is deployed to GitHub Pages by `.github/workflows/pages-plugin-site.yml` (as a project site
+under `/weaver-girl-plugin-template/`). Keep its copy aligned with `docs/`; the sub-site is a
+presentation of the manual, not a place to invent contract claims.
+
 ## Do not
 
 - Do not introduce Byte Buddy, `AgentBuilder`, or your own `ClassFileTransformer` engine. Use
@@ -97,4 +109,5 @@ run under the real agent is described in `docs/04-testing.md`; keep at least one
 - Do not make the plugin depend on the application compiling against it, and do not have the
   application reference the plugin.
 - Do not edit `docs/08-api-reference.md` by hand.
+- Do not restate a contract rule on `website/` that the `docs/` page does not say; link to it.
 - Do not add a sibling-directory worktree; branch in place.
